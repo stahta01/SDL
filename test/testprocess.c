@@ -829,7 +829,7 @@ static int process_testBatBadButVulnerability(void *arg)
     SDL_IOStream *child_bat;
     char buffer[256];
 
-#ifndef SDL_PLATFORM_WINDOWS
+#if !(defined(SDL_PLATFORM_WINDOWS) && !defined(SDL_PLATFORM_CYGWIN))
     SDLTest_AssertPass("The BatBadBut vulnerability only applied to Windows");
     return TEST_SKIPPED;
 #endif
@@ -1022,7 +1022,7 @@ static int process_testWindowsCmdline(void *arg)
     int i;
     size_t total_read = 0;
 
-#ifndef SDL_PLATFORM_WINDOWS
+#ifndef SDL_PROCESS_WINDOWS
     SDLTest_AssertPass("SDL_PROP_PROCESS_CREATE_CMDLINE_STRING only works on Windows");
     return TEST_SKIPPED;
 #endif
@@ -1092,7 +1092,7 @@ static int process_testWindowsCmdlinePrecedence(void *arg)
     int exit_code;
     size_t total_read = 0;
 
-#ifndef SDL_PLATFORM_WINDOWS
+#ifndef SDL_PROCESS_WINDOWS
     SDLTest_AssertPass("SDL_PROP_PROCESS_CREATE_CMDLINE_STRING only works on Windows");
     return TEST_SKIPPED;
 #endif
